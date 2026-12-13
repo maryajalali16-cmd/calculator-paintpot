@@ -258,12 +258,18 @@ body{background:radial-gradient(ellipse at 10% 12%,#a56cff35,transparent 34%),ra
 .calc-panel .display,.calc-panel .keypad,.side-panel .side-head,.side-panel .history-list,.tools-panel .tool-group{position:relative;z-index:2}
 .calc-panel button,.side-panel button,.tools-panel button,.tabs button,.top-actions button{position:relative;z-index:3;pointer-events:auto!important}
 
+
+/* Mascot image reliability and visible fallback */
+.nova-companion{display:block!important;visibility:visible!important;opacity:1!important;overflow:visible}
+.nova-companion img,.avatar img{display:block!important;visibility:visible!important;opacity:1!important}
+.nova-companion img{width:100%;height:100%;object-fit:contain}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header class="topbar"><div class="brand"><div class="brand-mark" aria-label="NOVA"></div><div><h1>نُوا <span style="color:var(--accent)">/</span> NOVA</h1><p>ابزارهای هوشمند، ساده و دقیق</p></div></div><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته" title="تغییر پوسته"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></div></header>
-<section class="hero"><div class="hero-copy"><div class="nova-companion" id="novaCompanion" data-mood="curious" aria-label="همراه سه‌بعدی نُوا"><img src="./assets/nova-mascot.webp" alt=""><span class="nova-mood" id="novaMood">کنجکاوم!</span></div><div class="eyebrow">CALCULATOR • CREATIVE STUDIO</div><h2>محاسبه کن، خلق کن.</h2><p>یک فضای یکپارچه برای محاسبات دقیق و خلاقیت بی‌مرز.</p></div><div class="hero-visual" aria-hidden="true"><canvas id="nova3d"></canvas><span class="hero-visual-label">NOVA / CORE</span></div><div class="status">● آماده به کار <span style="color:var(--accent2)">●</span> نسخه ۱.۰</div></section>
+<section class="hero"><div class="hero-copy"><div class="nova-companion" id="novaCompanion" data-mood="curious" aria-label="همراه سه‌بعدی نُوا"><img src="./assets/nova-mascot.svg" alt="ماسکات سه‌بعدی NOVA" width="512" height="512" decoding="async"><span class="nova-mood" id="novaMood">کنجکاوم!</span></div><div class="eyebrow">CALCULATOR • CREATIVE STUDIO</div><h2>محاسبه کن، خلق کن.</h2><p>یک فضای یکپارچه برای محاسبات دقیق و خلاقیت بی‌مرز.</p></div><div class="hero-visual" aria-hidden="true"><canvas id="nova3d"></canvas><span class="hero-visual-label">NOVA / CORE</span></div><div class="status">● آماده به کار <span style="color:var(--accent2)">●</span> نسخه ۱.۰</div></section>
 <nav class="tabs" aria-label="بخش‌های برنامه"><button class="tab active" data-tab="calculator"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2m-8 3h8"/></svg><span>ماشین‌حساب</span></button><button class="tab" data-tab="paint"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-9.5 9.5a3 3 0 0 1-4.2-4.2L16 5.6"/><path d="m12 6 6 6M5 19c-1.5 0-2.5 1-2.5 2.5C4 22 6 21 6 19"/></svg><span>نقاشی PaintPot</span></button><button class="tab" data-tab="about"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/></svg><span>درباره من</span></button></nav>
 <main>
 <div class="feature-showcase" aria-label="قابلیت‌های نُوا">
@@ -301,7 +307,7 @@ body{background:radial-gradient(ellipse at 10% 12%,#a56cff35,transparent 34%),ra
 </section>
 <section class="section" id="about">
 <div class="about-grid">
-<div class="panel about-card"><div class="eyebrow">STUDENT PROFILE</div><h3>درباره دانشجو</h3><div class="profile"><div class="avatar"><img src="./assets/nova-mascot.webp" alt="آواتار سه‌بعدی NOVA"></div><div><h2>سیده هانیه حسینی</h2><p>دانشجوی درس توسعه موبایل</p></div></div><div class="info-row"><span>نام درس</span><strong>توسعه موبایل</strong></div><div class="info-row"><span>استاد</span><strong>فرهاد گودرزی</strong></div><div class="info-row"><span>موضوع</span><strong>ماشین‌حساب و PaintPot</strong></div></div>
+<div class="panel about-card"><div class="eyebrow">STUDENT PROFILE</div><h3>درباره دانشجو</h3><div class="profile"><div class="avatar"><img src="./assets/nova-mascot.svg" alt="آواتار سه‌بعدی NOVA" width="512" height="512" decoding="async"></div><div><h2>سیده هانیه حسینی</h2><p>دانشجوی درس توسعه موبایل</p></div></div><div class="info-row"><span>نام درس</span><strong>توسعه موبایل</strong></div><div class="info-row"><span>استاد</span><strong>فرهاد گودرزی</strong></div><div class="info-row"><span>موضوع</span><strong>ماشین‌حساب و PaintPot</strong></div></div>
 <div class="panel about-card"><div class="eyebrow">ABOUT THIS PROJECT</div><h3>درباره پروژه</h3><p class="about-note">نُوا یک وب‌اپلیکیشن فارسی و واکنش‌گراست که با هدف ارائه یک ماشین‌حساب کاربردی و اجرای تمرین تعاملی PaintPot طراحی شده است. در بخش PaintPot، دو دکمه اندازه قلم و نوار لغزنده، متغیر عمومی <b style="color:var(--accent2);direction:ltr;display:inline-block">dotsize</b> را کنترل می‌کنند؛ همان مفهومی که در تمرین آموزشی موردنظر است.</p><div class="info-row"><span>نسخه</span><strong>۱.۰.۰</strong></div><div class="info-row"><span>فناوری</span><strong>HTML · CSS · JavaScript</strong></div><div class="info-row"><span>رویکرد</span><strong>Mobile-First · RTL</strong></div></div>
 </div>
 </section>
