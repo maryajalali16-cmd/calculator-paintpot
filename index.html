@@ -172,6 +172,39 @@ body{background:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--lavend
 @media(max-width:480px){.hero-copy{padding-inline-start:0;padding-top:74px}.nova-companion{left:auto;right:0;top:-3px;width:76px;height:82px}.hero-visual{display:none}.hero h2{font-size:24px}.tabs{width:100%;justify-content:space-between}.tab{padding:9px 10px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.nova-companion,.nova-companion:after{animation:none!important}.avatar,.key,.preset,.tool-action,.primary-btn,.panel{transition:none!important}}
 
+ 
+/* NOVA visual refresh — expressive, colorful, dimensional UI */
+.feature-showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.feature-card{min-height:88px;position:relative;display:flex;align-items:center;gap:15px;padding:15px 18px;border:1px solid #c9b4ff35;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#ffffff16,#ffffff06 55%,#a78bfa12);box-shadow:inset 0 1px 0 #ffffff28,0 9px 22px #09061535;backdrop-filter:blur(16px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.feature-card:before{content:"";position:absolute;width:115px;height:115px;border-radius:50%;right:-42px;top:-60px;background:radial-gradient(circle,#c4a4ff35,transparent 70%);pointer-events:none}
+.feature-card:hover{transform:translateY(-5px) perspective(700px) rotateX(3deg);border-color:#c4a4ff88;box-shadow:inset 0 1px 0 #fff5,0 16px 30px #09061555}
+.feature-art{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:18px;font-size:33px;background:linear-gradient(145deg,#ffffff35,#ffffff08);box-shadow:inset 0 2px 3px #fff5,0 7px 0 #120d2740,0 12px 20px #08051355;text-shadow:0 4px 9px #08051380;transform:rotate(-7deg);filter:saturate(1.25)}
+.feature-paint .feature-art{transform:rotate(7deg);background:linear-gradient(145deg,#ffb8e94a,#9b72ff30)}
+.feature-history .feature-art{background:linear-gradient(145deg,#8fe7ff45,#a78bfa30)}
+.feature-card b{display:block;font-size:13px;color:var(--text);margin-bottom:5px}
+.feature-card small{display:block;font-size:10px;color:var(--muted);line-height:1.7}
+.feature-spark{position:absolute;left:15px;bottom:10px;color:#e5c4ff;font-size:17px;text-shadow:0 0 12px #c4a4ff}
+.brand-mark{filter:drop-shadow(0 5px 12px #a78bfa88)}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero:after{content:"";position:absolute;z-index:-1;inset:-30% 42% -50% -10%;background:radial-gradient(ellipse,#a78bfa25,transparent 68%);pointer-events:none}
+.nova-companion{filter:drop-shadow(0 12px 22px #b58aff55)}
+.nova-companion img{transform:translateZ(25px);filter:drop-shadow(0 9px 14px #c4a4ff55)}
+.tab{transition:transform .2s,box-shadow .2s,background .2s}
+.tab:hover{transform:translateY(-3px);box-shadow:0 7px 18px #9b78ff35}
+.tab.active{box-shadow:inset 0 1px 0 #fff8,0 0 22px #a78bfa55,0 5px 0 #30204e}
+.key{transition:transform .15s,filter .15s,box-shadow .15s}
+.key:hover{transform:translateY(-3px);filter:brightness(1.16) saturate(1.2);box-shadow:inset 0 1px 0 #fff9,0 7px 0 #352653,0 13px 22px #09061566}
+.key.fn{color:#d8caff;background:linear-gradient(145deg,#59428d,#30254e 75%);border-color:#c1a7ff50}
+.key.op{color:#bcecff;background:linear-gradient(145deg,#315f89,#253452 75%);border-color:#8ad9ff55}
+.key.danger{color:#ffd2ec;background:linear-gradient(145deg,#a64d88,#5b315f 75%);border-color:#ffb5e755}
+.key.equal{color:white;background:linear-gradient(145deg,#f3a5ff,#a65bfa 55%,#7046cf);box-shadow:inset 0 2px 3px #fff9,0 5px 0 #49317e,0 10px 20px #9b5bff55}
+.side-head h3:before{content:"✨";margin-left:8px;font-size:15px}
+.canvas-head h3:before{content:"🎨";margin-left:9px}
+.tool-label span:before{content:"✦";color:#c6a5ff;margin-left:7px}
+.history-item{transition:transform .2s,background .2s}
+.history-item:hover{transform:translateX(-4px);background:#a78bfa18}
+@media(max-width:800px){.feature-showcase{grid-template-columns:1fr;gap:9px}.feature-card{min-height:72px;padding:11px 14px}.feature-art{width:49px;height:49px;flex-basis:49px;font-size:28px}}
+
 </style>
 </head>
 <body>
@@ -180,6 +213,11 @@ body{background:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--lavend
 <section class="hero"><div class="hero-copy"><div class="nova-companion" id="novaCompanion" data-mood="curious" aria-label="همراه سه‌بعدی نُوا"><img src="./assets/nova-mascot.webp" alt=""><span class="nova-mood" id="novaMood">کنجکاوم!</span></div><div class="eyebrow">CALCULATOR • CREATIVE STUDIO</div><h2>محاسبه کن، خلق کن.</h2><p>یک فضای یکپارچه برای محاسبات دقیق و خلاقیت بی‌مرز.</p></div><div class="hero-visual" aria-hidden="true"><canvas id="nova3d"></canvas><span class="hero-visual-label">NOVA / CORE</span></div><div class="status">● آماده به کار <span style="color:var(--accent2)">●</span> نسخه ۱.۰</div></section>
 <nav class="tabs" aria-label="بخش‌های برنامه"><button class="tab active" data-tab="calculator"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2m-8 3h8"/></svg><span>ماشین‌حساب</span></button><button class="tab" data-tab="paint"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-9.5 9.5a3 3 0 0 1-4.2-4.2L16 5.6"/><path d="m12 6 6 6M5 19c-1.5 0-2.5 1-2.5 2.5C4 22 6 21 6 19"/></svg><span>نقاشی PaintPot</span></button><button class="tab" data-tab="about"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/></svg><span>درباره من</span></button></nav>
 <main>
+<div class="feature-showcase" aria-label="قابلیت‌های نُوا">
+  <article class="feature-card feature-calc"><span class="feature-art" aria-hidden="true">🧮</span><div><b>محاسبات هوشمند</b><small>از حساب روزمره تا توابع علمی</small></div><span class="feature-spark">✦</span></article>
+  <article class="feature-card feature-paint"><span class="feature-art" aria-hidden="true">🎨</span><div><b>استودیوی خلاقیت</b><small>رنگ‌ها را زنده کن و نقاشی بکش</small></div><span class="feature-spark">✧</span></article>
+  <article class="feature-card feature-history"><span class="feature-art" aria-hidden="true">🪄</span><div><b>همراه همیشگی</b><small>تاریخچه و دسترسی سریع</small></div><span class="feature-spark">✦</span></article>
+</div>
 <section class="section active" id="calculator">
 <div class="workspace">
 <div class="panel calc-panel">
