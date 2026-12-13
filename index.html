@@ -93,12 +93,23 @@ window.dotsize=8;
 let brushColor='#6555df',tool='brush',drawing=false,canvas=$('#paintCanvas'),ctx=canvas.getContext('2d'),strokes=[];
 function syncSize(){window.dotsize=Math.max(2,Math.min(60,Number(window.dotsize)||8));$('#sizeSlider').value=window.dotsize;$('#sizeValue').textContent=faDigits(window.dotsize);$('#smallDots').classList.toggle('active',window.dotsize===8);$('#bigDots').classList.toggle('active',window.dotsize===30)}
 function resizeCanvas(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);const ratio=Math.max(1,window.devicePixelRatio||1);canvas.width=Math.round(r.width*ratio);canvas.height=Math.round(r.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,r.width,r.height);if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height)}
-function drawDot(x,y,size,color){ctx.beginPath();ctx.fillStyle=color;ctx.arc(x,y,size/2,0,Math.PI*2);ctx.fill()}
+let lastPoint=null;
+function drawDot(x,y,size,color){ctx.beginPath();ctx.fillStyle=color;ctx.arc(x,y,Math.max(1,size/2),0,Math.PI*2);ctx.fill()}
 function pointerPoint(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-function paintAt(e){const p=pointerPoint(e);drawDot(p.x,p.y,window.dotsize,tool==='eraser'?'#ffffff':brushColor)}
-canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);paintAt(e)});
-canvas.addEventListener('pointermove',e=>{if(drawing)paintAt(e)});
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>drawing=false));
+function paintAt(e){const p=pointerPoint(e),color=tool==='eraser'?'#ffffff':brushColor,size=window.dotsize;
+ if(lastPoint){ctx.beginPath();ctx.moveTo(lastPoint.x,lastPoint.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=color;ctx.lineWidth=size;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}
+ else drawDot(p.x,p.y,size,color);
+ lastPoint=p;
+}
+function stopDrawing(){drawing=false;lastPoint=null}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();drawing=true;lastPoint=null;try{canvas.setPointerCapture(e.pointerId)}catch(_){}paintAt(e)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();paintAt(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,stopDrawing));
+/* سازگاری تکمیلی با مرورگرهای موبایل قدیمی‌تر */
+canvas.addEventListener('touchstart',e=>{e.preventDefault();const t=e.changedTouches[0];drawing=true;lastPoint=null;paintAt({clientX:t.clientX,clientY:t.clientY})},{passive:false});
+canvas.addEventListener('touchmove',e=>{if(!drawing)return;e.preventDefault();for(const t of e.changedTouches)paintAt({clientX:t.clientX,clientY:t.clientY})},{passive:false});
+canvas.addEventListener('touchend',stopDrawing,{passive:true});
+canvas.addEventListener('touchcancel',stopDrawing,{passive:true});
 $('#smallDots').addEventListener('click',()=>{window.dotsize=8;syncSize()});$('#bigDots').addEventListener('click',()=>{window.dotsize=30;syncSize()});
 $('#sizeSlider').addEventListener('input',e=>{window.dotsize=Number(e.target.value);syncSize()});
 $('#brushColor').addEventListener('input',e=>brushColor=e.target.value);
