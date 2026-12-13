@@ -271,6 +271,64 @@ body{background:radial-gradient(ellipse at 10% 12%,#a56cff35,transparent 34%),ra
 @media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr) auto!important}}
 @media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr)!important}.hero-copy{padding-inline-start:96px}}
 
+
+/* NOVA LIGHT MODE — complete palette, not merely a variable swap */
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="light"] body{
+ background:
+ radial-gradient(ellipse at 10% 12%,#c9b4ff65,transparent 36%),
+ radial-gradient(ellipse at 90% 8%,#ffc6df75,transparent 30%),
+ radial-gradient(ellipse at 70% 88%,#a9eadb65,transparent 34%),
+ linear-gradient(145deg,#fffaf5 0%,#f7f1ff 52%,#eff8ff 100%)!important;
+ background-attachment:fixed!important;color:#352343
+}
+:root[data-theme="light"] .brand-mark{background:linear-gradient(145deg,#d9c9ff,#9c7dff 55%,#6e83df)!important;box-shadow:inset 0 2px 3px #fff,0 7px 0 #b5a3d8,0 13px 25px #9d83d944}
+:root[data-theme="light"] .hero{
+ background:linear-gradient(115deg,#fffdfbdc,#fff7f4d9 48%,#f1eaffed)!important;
+ border-color:#ddcbed!important;box-shadow:inset 0 1px 0 #fff,0 5px 0 #e8dced,0 18px 38px #806b9b20!important
+}
+:root[data-theme="light"] .hero h2,:root[data-theme="light"] .feature-card b,:root[data-theme="light"] .side-head h3{color:#38264d!important}
+:root[data-theme="light"] .hero p,:root[data-theme="light"] .feature-card small{color:#796985!important}
+:root[data-theme="light"] .status{background:#ffffffb8;border-color:#e4d8ee;color:#6b587b}
+:root[data-theme="light"] .tabs{background:#fffaf0d9;border-color:#e6d9ed;box-shadow:0 7px 18px #806b9b18}
+:root[data-theme="light"] .tab{color:#806f8e}
+:root[data-theme="light"] .tab.active{background:linear-gradient(145deg,#d8c6ff,#a78bfa)!important;color:#38264d!important;box-shadow:inset 0 1px 0 #fff,0 4px 0 #8e78bd,0 9px 16px #a88bff35!important}
+:root[data-theme="light"] .feature-card{
+ background:linear-gradient(145deg,#fffefa,#f6efff 72%,#fff0f5)!important;
+ border-color:#e7d8f0!important;box-shadow:inset 0 1px 0 #fff,0 4px 0 #e5d8ed,0 12px 25px #806b9b17!important
+}
+:root[data-theme="light"] .feature-art{background:linear-gradient(145deg,#fff,#e8dcff)!important;box-shadow:inset 0 2px 3px #fff,0 5px 0 #cbbce4,0 10px 18px #8f76b533!important}
+:root[data-theme="light"] .panel,:root[data-theme="light"] .calc-panel,:root[data-theme="light"] .side-panel,:root[data-theme="light"] .tools-panel,:root[data-theme="light"] .about-card{
+ background:linear-gradient(145deg,#fffefa,#f8f2ff 70%,#f0f8ff)!important;
+ border-color:#e2d5ec!important;color:#392a49;
+ box-shadow:inset 0 1px 0 #fff,0 4px 0 #e5d9ec,0 16px 30px #74618420!important
+}
+:root[data-theme="light"] .display{
+ background:linear-gradient(145deg,#f0eaff,#fff9f4)!important;border-color:#d9c9eb!important;
+ box-shadow:inset 0 3px 12px #76618b16,inset 0 1px 0 #fff,0 4px 0 #e1d5eb!important
+}
+:root[data-theme="light"] .expression{color:#78678a!important}
+:root[data-theme="light"] .result{color:#087d70!important;text-shadow:0 0 18px #49bda833!important}
+:root[data-theme="light"] .key{
+ background:linear-gradient(145deg,#fff,#eee8fa)!important;border-color:#ddd1ea!important;color:#49385c!important;
+ box-shadow:inset 0 1px 0 #fff,0 4px 0 #d5c9e2,0 8px 14px #69567d1c!important
+}
+:root[data-theme="light"] .key.fn{background:linear-gradient(145deg,#f0e5ff,#dfd0fa)!important;color:#6847a2!important}
+:root[data-theme="light"] .key.op{background:linear-gradient(145deg,#e1f4ff,#cce8f8)!important;color:#286184!important}
+:root[data-theme="light"] .key.danger{background:linear-gradient(145deg,#ffe6ec,#f9d5e0)!important;color:#a33c61!important}
+:root[data-theme="light"] .key.equal{background:linear-gradient(145deg,#c7b5ff,#8661df 60%,#6547c8)!important;color:#fff!important;box-shadow:inset 0 1px 0 #fff9,0 4px 0 #59409a,0 10px 18px #8661df35!important}
+:root[data-theme="light"] .history-item{background:linear-gradient(145deg,#fff,#f3edfb)!important;border-color:#e3d7ed!important;color:#453454!important;box-shadow:inset 0 1px 0 #fff,0 3px 0 #e1d6e8,0 7px 13px #69567d12!important}
+:root[data-theme="light"] .history-item .h-exp,:root[data-theme="light"] .empty{color:#887994!important}
+:root[data-theme="light"] .h-result{color:#6e50c4!important}
+:root[data-theme="light"] .clear-history{color:#b34f78!important}
+:root[data-theme="light"] .icon-btn,:root[data-theme="light"] .soft-btn{background:linear-gradient(145deg,#fff,#f0e9fa)!important;border-color:#e0d4eb!important;color:#59456c!important;box-shadow:inset 0 1px 0 #fff,0 3px 0 #d8cce4,0 7px 12px #69567d18!important}
+:root[data-theme="light"] .tool-action,:root[data-theme="light"] .preset{background:linear-gradient(145deg,#fff,#f2ecfa)!important;border-color:#e0d5ea!important;color:#59456c!important}
+:root[data-theme="light"] .tool-action.active,:root[data-theme="light"] .preset.active{background:linear-gradient(145deg,#e3d7ff,#cdbbfa)!important;color:#49316e!important;border-color:#b9a2ed!important}
+:root[data-theme="light"] .primary-btn{background:linear-gradient(135deg,#a994ff,#7654db)!important;color:#fff!important}
+:root[data-theme="light"] .canvas-wrap{border-color:#fff!important;box-shadow:inset 0 0 0 1px #e6d9ec,0 4px 0 #eadde8,0 12px 24px #74618420!important}
+:root[data-theme="light"] .nova-mood{background:linear-gradient(135deg,#fff,#f1e8ff)!important;color:#563c79!important;border-color:#dfd0f0!important}
+:root[data-theme="light"] .calc-panel:after{border-color:#a88bff26!important;box-shadow:0 0 0 18px #a88bff0a,0 0 0 38px #a88bff06!important}
+
 </style>
 </head>
 <body>
@@ -354,8 +412,19 @@ $('#clearHistory').addEventListener('click',()=>{history=[];storage.remove('nova
 document.addEventListener('keydown',e=>{if(!$('#calculator').classList.contains('active')||e.ctrlKey||e.metaKey)return;if(/^[0-9.+\-*/()%!]$/.test(e.key)){append(e.key)}else if(e.key==='Enter'||e.key==='='){e.preventDefault();calculate()}else if(e.key==='Backspace')backspace();else if(e.key==='Escape')clearCalc()});
 $$('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 function switchTab(id){$$('.section').forEach(s=>s.classList.toggle('active',s.id===id));$$('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='paint')resizeCanvas()}
-$('#themeBtn').addEventListener('click',()=>{let t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;storage.set('nova-theme',t);$('#themeBtn').textContent=t==='light'?'☾':'☼'});
-const savedTheme=storage.get('nova-theme');if(savedTheme){document.documentElement.dataset.theme=savedTheme;$('#themeBtn').textContent=savedTheme==='light'?'☾':'☼'}
+const themeButton=$('#themeBtn');
+function applyTheme(theme){
+ const t=theme==='light'?'light':'dark';
+ document.documentElement.dataset.theme=t;
+ storage.set('nova-theme',t);
+ themeButton.innerHTML=t==='light'
+  ? '<svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2Z"/></svg>'
+  : '<svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+ themeButton.setAttribute('aria-label',t==='light'?'فعال‌سازی حالت تاریک':'فعال‌سازی حالت روشن');
+ themeButton.title=t==='light'?'حالت تاریک':'حالت روشن';
+}
+themeButton.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light'));
+applyTheme(storage.get('nova-theme','dark'));
 /* PaintPot: متغیر عمومی و مشترک dotsize؛ دکمه‌ها و Slider همین مقدار را تغییر می‌دهند. */
 window.dotsize=8;
 let brushColor='#6555df',tool='brush',drawing=false,canvas=$('#paintCanvas'),ctx=canvas.getContext('2d'),strokes=[];
