@@ -205,6 +205,52 @@ body{background:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--lavend
 .history-item:hover{transform:translateX(-4px);background:#a78bfa18}
 @media(max-width:800px){.feature-showcase{grid-template-columns:1fr;gap:9px}.feature-card{min-height:72px;padding:11px 14px}.feature-art{width:49px;height:49px;flex-basis:49px;font-size:28px}}
 
+
+/* NOVA art direction: warm luminous glass, character-led hero, sculpted controls */
+body{background:radial-gradient(ellipse at 10% 12%,#a56cff35,transparent 34%),radial-gradient(ellipse at 90% 8%,#ff8fd51b,transparent 28%),radial-gradient(ellipse at 70% 85%,#36d9d022,transparent 34%),linear-gradient(145deg,#100d29,#211638 48%,#15152f);background-attachment:fixed}
+.app{max-width:1360px;padding-top:22px}
+.topbar{margin-bottom:20px}
+.brand-mark{border-radius:17px;background:linear-gradient(145deg,#d9a8ff,#8263f4 55%,#4c9ee8);box-shadow:inset 0 2px 3px #fff9,0 8px 0 #39275e,0 14px 28px #8e61ff55}
+.hero{min-height:250px;grid-template-columns:minmax(0,1fr) 150px auto;align-items:center;padding:24px 28px;border:1px solid #d6bdff42;border-radius:30px;background:linear-gradient(110deg,#ffffff13,#ffffff06 48%,#a78bfa13);box-shadow:inset 0 1px 0 #ffffff35,0 18px 45px #09071955;backdrop-filter:blur(16px);overflow:visible}
+.hero-copy{position:relative;min-height:200px;display:flex;flex-direction:column;justify-content:center;padding-left:205px}
+.hero h2{font-size:clamp(29px,4vw,43px);text-shadow:0 4px 22px #bd91ff50}
+.hero p{font-size:14px;max-width:470px;line-height:2}
+.nova-companion{left:-10px;top:-34px;width:220px;height:255px;filter:drop-shadow(0 17px 25px #a77cff80);animation:nova-float 5.2s ease-in-out infinite}
+.nova-companion img{object-fit:contain;transform:scale(1.12);filter:drop-shadow(0 8px 15px #e4b7ff55)}
+.nova-mood{bottom:4px;left:8px;padding:5px 11px;font-size:10px;background:linear-gradient(135deg,#fff,#eadfff);color:#4a327a;border-color:#fff}
+.hero-visual{width:150px;height:150px;border-radius:30px;background:radial-gradient(circle,#9c7cff35,transparent 68%),linear-gradient(145deg,#ffffff1c,#ffffff05);border-color:#d6bdff66;box-shadow:inset 0 2px 3px #fff5,0 12px 25px #09071955}
+.status{background:#ffffff12;border-color:#ffffff30;color:#f2eaff}
+.tabs{width:100%;justify-content:flex-start;background:#ffffff12;border-color:#ffffff2b;border-radius:18px;backdrop-filter:blur(14px);box-shadow:0 9px 24px #08061730}
+.tab{padding:12px 20px;border-radius:13px;color:#c9bddf}
+.tab.active{background:linear-gradient(135deg,#c59aff,#8260ec);color:white;box-shadow:inset 0 1px 0 #fff9,0 6px 0 #49317e,0 10px 24px #8f63ff55}
+.feature-showcase{gap:16px;margin:18px 0 24px}
+.feature-card{min-height:104px;padding:17px 20px;border-radius:24px;background:linear-gradient(145deg,#ffffff1c,#ffffff08 65%,#a98bff18);border-color:#dfcaff48;box-shadow:inset 0 1px 0 #fff5,0 9px 0 #100d2740,0 18px 30px #09061745}
+.feature-art{width:68px;height:68px;flex-basis:68px;border-radius:21px;background:linear-gradient(145deg,#ffffff45,#a88cff38);box-shadow:inset 0 2px 3px #fff8,0 7px 0 #21183e70,0 13px 22px #08051465;transform:rotate(-5deg)}
+.feature-svg{width:57px;height:57px;display:block;filter:drop-shadow(0 4px 4px #130d2d55)}
+.feature-paint .feature-art{transform:rotate(5deg)}
+.feature-history .feature-art{transform:rotate(-2deg)}
+.feature-card b{font-size:14px;color:#fff}
+.feature-card small{font-size:11px;color:#d4c9eb}
+.panel{border-color:#d8c3ff40;background:linear-gradient(145deg,#ffffff17,#ffffff09 55%,#9b7aff12);box-shadow:inset 0 1px 0 #ffffff2b,0 7px 0 #100d2744,0 18px 38px #08061755;backdrop-filter:blur(18px)}
+.calc-panel{padding:24px}
+.display{border-radius:23px;background:linear-gradient(145deg,#17132e,#282047 65%,#1a2544);border:1px solid #c8a9ff55;box-shadow:inset 0 4px 18px #09061788,inset 0 1px 0 #fff4,0 6px 0 #100d28}
+.expression{color:#c6b8e4}
+.result{color:#9df6e3;text-shadow:0 0 25px #62e9d477}
+.key{border-radius:17px;color:#fff;background:linear-gradient(155deg,#554478,#302746 72%);border:1px solid #e1ccff38;box-shadow:inset 0 2px 3px #fff4,0 5px 0 #191329,0 9px 16px #08051555}
+.key.fn{background:linear-gradient(145deg,#7654ad,#443267);color:#f3d9ff}
+.key.op{background:linear-gradient(145deg,#4c85a8,#29466f);color:#d7f6ff}
+.key.danger{background:linear-gradient(145deg,#c15b9d,#713b75);color:#fff0fa}
+.key.equal{background:linear-gradient(145deg,#f3a5ff,#a65bfa 55%,#7046cf);box-shadow:inset 0 2px 3px #fff9,0 5px 0 #49317e,0 10px 20px #9b5bff55}
+.side-panel{background:linear-gradient(145deg,#ffffff19,#ffffff08);border-color:#dfcaff45}
+.side-head h3{color:#fff}
+.history-item{background:#ffffff0d;border-color:#ffffff1d;color:#fff}
+.history-item .h-exp{color:#c5b8df}
+.empty{color:#d2c5e8}
+.clear-history{color:#ffacd7}
+.canvas-wrap{box-shadow:inset 0 0 0 1px #fff,0 10px 25px #09061755}
+@media(max-width:800px){.hero{min-height:210px;padding:18px 18px 18px 10px;grid-template-columns:minmax(0,1fr) 125px}.hero-copy{min-height:175px;padding-left:155px}.nova-companion{width:165px;height:205px;left:-12px;top:-18px}.hero-visual{width:125px;height:125px}.feature-card{min-height:90px}}
+@media(max-width:560px){.hero{min-height:160px;padding:12px 12px 12px 4px;grid-template-columns:minmax(0,1fr) 70px}.hero-copy{min-height:135px;padding-left:95px}.nova-companion{width:110px;height:140px;left:-8px;top:-10px}.nova-mood{font-size:8px;padding:3px 7px}.hero-visual{width:70px;height:70px}.feature-showcase{grid-template-columns:1fr;gap:9px}.feature-card{min-height:74px;padding:10px 14px}.feature-art{width:52px;height:52px;flex-basis:52px}.feature-svg{width:45px;height:45px}.calc-panel{background:linear-gradient(145deg,#ffffff19,#ffffff08)}}
+
 </style>
 </head>
 <body>
@@ -214,9 +260,9 @@ body{background:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--lavend
 <nav class="tabs" aria-label="بخش‌های برنامه"><button class="tab active" data-tab="calculator"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2m-8 3h8"/></svg><span>ماشین‌حساب</span></button><button class="tab" data-tab="paint"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-9.5 9.5a3 3 0 0 1-4.2-4.2L16 5.6"/><path d="m12 6 6 6M5 19c-1.5 0-2.5 1-2.5 2.5C4 22 6 21 6 19"/></svg><span>نقاشی PaintPot</span></button><button class="tab" data-tab="about"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/></svg><span>درباره من</span></button></nav>
 <main>
 <div class="feature-showcase" aria-label="قابلیت‌های نُوا">
-  <article class="feature-card feature-calc"><span class="feature-art" aria-hidden="true">🧮</span><div><b>محاسبات هوشمند</b><small>از حساب روزمره تا توابع علمی</small></div><span class="feature-spark">✦</span></article>
-  <article class="feature-card feature-paint"><span class="feature-art" aria-hidden="true">🎨</span><div><b>استودیوی خلاقیت</b><small>رنگ‌ها را زنده کن و نقاشی بکش</small></div><span class="feature-spark">✧</span></article>
-  <article class="feature-card feature-history"><span class="feature-art" aria-hidden="true">🪄</span><div><b>همراه همیشگی</b><small>تاریخچه و دسترسی سریع</small></div><span class="feature-spark">✦</span></article>
+  <article class="feature-card feature-calc"><span class="feature-art" aria-hidden="true"><svg class="feature-svg" viewBox="0 0 72 72"><defs><linearGradient id="fc1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9a2ff"/><stop offset="1" stop-color="#7451e8"/></linearGradient></defs><rect x="14" y="7" width="44" height="58" rx="11" fill="url(#fc1)" stroke="#e6d9ff" stroke-width="2"/><rect x="21" y="14" width="30" height="12" rx="4" fill="#222044"/><path d="M25 21h14" stroke="#78f4dc" stroke-width="2.5" stroke-linecap="round"/><g fill="#f8eaff"><rect x="21" y="32" width="8" height="8" rx="3"/><rect x="33" y="32" width="8" height="8" rx="3"/><rect x="45" y="32" width="6" height="8" rx="3"/><rect x="21" y="44" width="8" height="8" rx="3"/><rect x="33" y="44" width="8" height="8" rx="3"/><rect x="45" y="44" width="6" height="8" rx="3"/></g><rect x="21" y="56" width="30" height="4" rx="2" fill="#8ff5df"/></svg></span><div><b>محاسبات هوشمند</b><small>از حساب روزمره تا توابع علمی</small></div><span class="feature-spark">✦</span></article>
+  <article class="feature-card feature-paint"><span class="feature-art" aria-hidden="true"><svg class="feature-svg" viewBox="0 0 72 72"><defs><linearGradient id="fc2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd0ed"/><stop offset="1" stop-color="#a56bff"/></linearGradient></defs><path d="M36 8C19 8 7 19 7 34c0 13 10 23 23 23h6c4 0 6-4 4-8-2-4 1-8 6-8h5c8 0 13-6 13-14C64 17 51 8 36 8Z" fill="url(#fc2)" stroke="#ffe8fb" stroke-width="2"/><circle cx="23" cy="27" r="4" fill="#ffef83"/><circle cx="36" cy="20" r="4" fill="#74f2d5"/><circle cx="49" cy="27" r="4" fill="#83d8ff"/><circle cx="25" cy="42" r="4" fill="#fff"/><path d="m49 48 13-27 4 3-13 27-7 5Z" fill="#ffd46d" stroke="#fff0bd" stroke-width="1.5"/><path d="m62 21 3-6 4 3-3 6Z" fill="#f8a6d9"/></svg></span><div><b>استودیوی خلاقیت</b><small>رنگ‌ها را زنده کن و نقاشی بکش</small></div><span class="feature-spark">✧</span></article>
+  <article class="feature-card feature-history"><span class="feature-art" aria-hidden="true"><svg class="feature-svg" viewBox="0 0 72 72"><defs><linearGradient id="fc3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5f4e3"/><stop offset="1" stop-color="#6b8eff"/></linearGradient></defs><circle cx="36" cy="36" r="27" fill="url(#fc3)" stroke="#e5ffff" stroke-width="2"/><circle cx="36" cy="36" r="20" fill="#28254e"/><path d="M36 21v16l12 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="36" r="3" fill="#ffdc82"/><path d="m13 13 3-7 3 7 7 3-7 3-3 7-3-7-7-3Z" fill="#ffe38b"/><path d="m54 55 2-5 2 5 5 2-5 2-2 5-2-5-5-2Z" fill="#ffb5e5"/></svg></span><div><b>همراه همیشگی</b><small>تاریخچه و دسترسی سریع</small></div><span class="feature-spark">✦</span></article>
 </div>
 <section class="section active" id="calculator">
 <div class="workspace">
