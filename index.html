@@ -256,7 +256,7 @@ body{background:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--lavend
 </div>
 <nav class="mobile-nav" aria-label="ناوبری موبایل"><button class="active" data-tab="calculator"><b><svg class="nova-icon" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"/></svg></b>ماشین‌حساب</button><button data-tab="paint"><b><svg class="nova-icon" viewBox="0 0 24 24"><path d="m14 4 6 6-9.5 9.5a3 3 0 0 1-4.2-4.2L16 5.6"/><path d="m12 6 6 6"/></svg></b>نقاشی</button><button data-tab="about"><b><svg class="nova-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/></svg></b>درباره من</button></nav>
 <script>
-const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* Storage must never be able to prevent the calculator from booting (privacy mode, blocked storage, or stale data). */
 const storage={get(k,fallback=null){try{return localStorage.getItem(k)??fallback}catch(_){return fallback}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}},remove(k){try{localStorage.removeItem(k)}catch(_){}}};
 const faDigits=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
