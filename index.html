@@ -264,12 +264,19 @@ body{background:radial-gradient(ellipse at 10% 12%,#a56cff35,transparent 34%),ra
 .nova-companion img,.avatar img{display:block!important;visibility:visible!important;opacity:1!important}
 .nova-companion img{width:100%;height:100%;object-fit:contain}
 
+
+/* Remove the meaningless decorative core; let the hero breathe */
+.hero{grid-template-columns:minmax(0,1fr) auto!important}
+.hero-copy{min-width:0}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr) auto!important}}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr)!important}.hero-copy{padding-inline-start:96px}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header class="topbar"><div class="brand"><div class="brand-mark" aria-label="NOVA"></div><div><h1>نُوا <span style="color:var(--accent)">/</span> NOVA</h1><p>ابزارهای هوشمند، ساده و دقیق</p></div></div><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته" title="تغییر پوسته"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></div></header>
-<section class="hero"><div class="hero-copy"><div class="nova-companion" id="novaCompanion" data-mood="curious" aria-label="همراه سه‌بعدی نُوا"><img src="./assets/nova-mascot.svg" alt="ماسکات سه‌بعدی NOVA" width="512" height="512" decoding="async"><span class="nova-mood" id="novaMood">کنجکاوم!</span></div><div class="eyebrow">CALCULATOR • CREATIVE STUDIO</div><h2>محاسبه کن، خلق کن.</h2><p>یک فضای یکپارچه برای محاسبات دقیق و خلاقیت بی‌مرز.</p></div><div class="hero-visual" aria-hidden="true"><canvas id="nova3d"></canvas></div><div class="status">● آماده به کار <span style="color:var(--accent2)">●</span> نسخه ۱.۰</div></section>
+<section class="hero"><div class="hero-copy"><div class="nova-companion" id="novaCompanion" data-mood="curious" aria-label="همراه سه‌بعدی نُوا"><img src="./assets/nova-mascot.svg" alt="ماسکات سه‌بعدی NOVA" width="512" height="512" decoding="async"><span class="nova-mood" id="novaMood">کنجکاوم!</span></div><div class="eyebrow">CALCULATOR • CREATIVE STUDIO</div><h2>محاسبه کن، خلق کن.</h2><p>یک فضای یکپارچه برای محاسبات دقیق و خلاقیت بی‌مرز.</p></div><div class="status">● آماده به کار <span style="color:var(--accent2)">●</span> نسخه ۱.۰</div></section>
 <nav class="tabs" aria-label="بخش‌های برنامه"><button class="tab active" data-tab="calculator"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2m-8 3h8"/></svg><span>ماشین‌حساب</span></button><button class="tab" data-tab="paint"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-9.5 9.5a3 3 0 0 1-4.2-4.2L16 5.6"/><path d="m12 6 6 6M5 19c-1.5 0-2.5 1-2.5 2.5C4 22 6 21 6 19"/></svg><span>نقاشی PaintPot</span></button><button class="tab" data-tab="about"><svg class="nova-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/></svg><span>درباره من</span></button></nav>
 <main>
 <div class="feature-showcase" aria-label="قابلیت‌های نُوا">
@@ -379,35 +386,7 @@ function setTool(t){tool=t;$('#brushTool').classList.toggle('active',t==='brush'
 $('#clearCanvas').addEventListener('click',()=>{const r=canvas.getBoundingClientRect();ctx.fillStyle='#fff';ctx.fillRect(0,0,r.width,r.height)});
 new ResizeObserver(()=>resizeCanvas()).observe(canvas.parentElement);window.addEventListener('orientationchange',()=>setTimeout(resizeCanvas,150));syncSize();renderCalc();
 </script>
-<script type="module">
-/* Three.js core: decorative 3D identity animation, isolated from app functionality */
-(async()=>{
- const host=document.querySelector('.hero-visual'),canvas=document.querySelector('#nova3d');
- if(!host||!canvas||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- try{
-  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setClearColor(0x000000,0);
-  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.z=5.1;
-  const core=new THREE.Group();scene.add(core);
-  const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(1.05,2),new THREE.MeshBasicMaterial({color:0x9385ff,wireframe:true,transparent:true,opacity:.72}));core.add(shell);
-  const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(.66,1),new THREE.MeshStandardMaterial({color:0x4ce4c2,emissive:0x176b70,emissiveIntensity:1.15,metalness:.65,roughness:.22,flatShading:true}));core.add(inner);
-  const ringA=new THREE.Mesh(new THREE.TorusGeometry(1.38,.012,8,100),new THREE.MeshBasicMaterial({color:0x8b7cff,transparent:true,opacity:.9}));ringA.rotation.set(.9,.35,.4);core.add(ringA);
-  const ringB=new THREE.Mesh(new THREE.TorusGeometry(1.53,.008,8,100),new THREE.MeshBasicMaterial({color:0x35d6b0,transparent:true,opacity:.7}));ringB.rotation.set(1.5,.4,-.6);core.add(ringB);
-  const count=180,positions=new Float32Array(count*3);
-  for(let i=0;i<count;i++){const r=1.8+Math.random()*1.25,a=Math.random()*Math.PI*2,b=Math.acos(2*Math.random()-1);positions[i*3]=r*Math.sin(b)*Math.cos(a);positions[i*3+1]=r*Math.cos(b);positions[i*3+2]=r*Math.sin(b)*Math.sin(a)}
-  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(positions,3));
-  const points=new THREE.Points(pg,new THREE.PointsMaterial({color:0x9a91ff,size:.018,transparent:true,opacity:.8}));scene.add(points);
-  scene.add(new THREE.AmbientLight(0xffffff,1.1));const light=new THREE.PointLight(0x6e65ff,15,8);light.position.set(2,2,3);scene.add(light);
-  const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
-  const ro=new ResizeObserver(resize);ro.observe(host);resize();
-  let raf=0,active=!document.hidden;
-  const tick=()=>{if(!active)return;const t=performance.now()*.001;core.rotation.y=t*.24;core.rotation.x=Math.sin(t*.32)*.16;ringA.rotation.z=t*.18;ringB.rotation.y=t*.22;points.rotation.y=-t*.035;renderer.render(scene,camera);raf=requestAnimationFrame(tick)};
-  document.addEventListener('visibilitychange',()=>{active=!document.hidden;if(active){cancelAnimationFrame(raf);tick()}else cancelAnimationFrame(raf)});tick();
-  window.addEventListener('pagehide',()=>{active=false;cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();pg.dispose();shell.geometry.dispose();inner.geometry.dispose();ringA.geometry.dispose();ringB.geometry.dispose()},{once:true});
- }catch(err){host.classList.add('three-fallback')}
-})();
-</script>
+
 
 <script type="module">
 /* NOVA 3D scene system: one shared Three.js module, isolated from business logic. */
