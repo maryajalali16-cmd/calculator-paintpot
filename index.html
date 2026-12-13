@@ -114,7 +114,7 @@ body{background:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--lavend
 .panel{position:relative;isolation:isolate;overflow:hidden;border-radius:25px;box-shadow:inset 0 1px 0 #ffffff24,0 5px 0 color-mix(in srgb,var(--line) 75%,#000),0 18px 34px #20152e25}
 .calc-panel{background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 92%,var(--lavender)),var(--surface) 60%);border-color:#a994f455}
 .calc-panel:after{content:"";position:absolute;z-index:0;pointer-events:none;right:-35px;top:-55px;width:210px;height:210px;border-radius:50%;border:1px solid #b7a3ff30;box-shadow:0 0 0 18px #b7a3ff0b,0 0 0 38px #b7a3ff08}
-.calc-panel>*{position:relative;z-index:1}
+.calc-panel>*:not(.calc-spatial-scene){position:relative;z-index:1}.calc-panel>.calc-spatial-scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .display{background:linear-gradient(145deg,color-mix(in srgb,var(--surface2) 85%,var(--baby)),var(--surface2));border-color:color-mix(in srgb,var(--baby) 30%,var(--line));box-shadow:inset 0 3px 12px #21143226,inset 0 1px 0 #fff6,0 4px 0 color-mix(in srgb,var(--baby) 25%,var(--line))}
 .display-meta span:first-child{color:var(--electric)}
 .result{color:var(--mint);text-shadow:0 0 20px color-mix(in srgb,var(--mint) 38%,transparent)}
