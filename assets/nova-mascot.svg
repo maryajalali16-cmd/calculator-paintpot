@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">NOVA 3D mascot</title><desc id="desc">A friendly futuristic girl mascot with violet hair, a luminous headset and a lilac suit.</desc>
+<defs>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c8ff"/><stop offset=".48" stop-color="#a77aff"/><stop offset="1" stop-color="#5744b9"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffe4d9"/><stop offset="1" stop-color="#eaaecb"/></linearGradient>
+ <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8c8ff"/><stop offset=".55" stop-color="#8969dc"/><stop offset="1" stop-color="#4f55a9"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9cf9f0"/><stop offset="1" stop-color="#8f8bff"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#b99aff" stop-opacity=".45"/><stop offset="1" stop-color="#b99aff" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="13"/><feOffset dy="13"/><feColorMatrix values="0 0 0 0 .16 0 0 0 0 .1 0 0 0 0 .34 0 0 0 .35 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="258" cy="454" rx="150" ry="30" fill="#9d7af5" opacity=".22"/>
+<circle cx="257" cy="235" r="220" fill="url(#halo)"/>
+<g filter="url(#shadow)">
+ <!-- body -->
+ <path d="M142 451c8-83 48-130 115-130s107 47 115 130c-50 37-180 37-230 0Z" fill="url(#suit)" stroke="#e9ddff" stroke-width="8"/>
+ <path d="M210 337c10 23 25 36 47 36s38-13 48-36l-18-28h-59Z" fill="#ffe2e6"/>
+ <path d="M173 398c23-23 51-34 84-34s61 11 84 34" fill="none" stroke="#f4eaff" stroke-width="8" opacity=".8"/>
+ <circle cx="257" cy="416" r="24" fill="url(#glass)" stroke="#f2eaff" stroke-width="7"/>
+ <path d="M243 416h28M257 402v28" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+ <!-- hair back -->
+ <path d="M155 230c-17-94 24-164 100-164 88 0 129 65 111 164l-10 112c-27 31-56 39-82 14l-25-47-31 50c-37 18-68-3-77-34Z" fill="url(#hair)" stroke="#e8d8ff" stroke-width="8"/>
+ <!-- face -->
+ <path d="M178 192c0-71 33-111 80-111s80 40 80 111v67c0 65-37 105-80 105s-80-40-80-105Z" fill="url(#skin)" stroke="#fff0f2" stroke-width="7"/>
+ <!-- fringe -->
+ <path d="M165 203c-8-72 23-144 91-144 60 0 96 48 91 112-25-9-44-30-52-54-18 29-52 48-99 52l-31 34Z" fill="url(#hair)" stroke="#e8d8ff" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M181 164c26-38 65-46 98-68M205 179c34-20 62-42 77-68" fill="none" stroke="#f5ddff" stroke-width="9" stroke-linecap="round" opacity=".6"/>
+ <!-- ears/headset -->
+ <path d="M172 209c-28-14-36 11-27 37 6 18 19 24 31 16M341 209c28-14 36 11 27 37-6 18-19 24-31 16" fill="none" stroke="#bcefff" stroke-width="15" stroke-linecap="round"/>
+ <circle cx="153" cy="247" r="17" fill="url(#glass)" stroke="#fff" stroke-width="6"/><circle cx="360" cy="247" r="17" fill="url(#glass)" stroke="#fff" stroke-width="6"/>
+ <!-- eyes -->
+ <path d="M210 244c9-15 28-15 38 0" fill="none" stroke="#75538c" stroke-width="6" stroke-linecap="round"/>
+ <path d="M269 244c9-15 28-15 38 0" fill="none" stroke="#75538c" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="230" cy="258" rx="10" ry="15" fill="#51416f"/><ellipse cx="289" cy="258" rx="10" ry="15" fill="#51416f"/>
+ <circle cx="233" cy="253" r="4" fill="#fff"/><circle cx="292" cy="253" r="4" fill="#fff"/>
+ <ellipse cx="197" cy="285" rx="19" ry="9" fill="#f28eae" opacity=".45"/><ellipse cx="321" cy="285" rx="19" ry="9" fill="#f28eae" opacity=".45"/>
+ <path d="M246 299c8 9 18 9 26 0" fill="none" stroke="#b65d83" stroke-width="5" stroke-linecap="round"/>
+ <!-- hair ornaments -->
+ <path d="m329 118 10-24 10 24 24 10-24 10-10 24-10-24-24-10Z" fill="#fff0a8" stroke="#fff" stroke-width="4"/>
+ <circle cx="185" cy="135" r="11" fill="#9af6eb" stroke="#fff" stroke-width="4"/>
+</g>
+<g fill="none" stroke="#e8d8ff" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="m91 183 8-17 8 17 17 8-17 8-8 17-8-17-17-8Z"/><path d="m408 330 6-13 6 13 13 6-13 6-6 13-6-13-13-6Z"/></g>
+</svg>
